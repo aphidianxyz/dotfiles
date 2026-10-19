@@ -73,6 +73,7 @@ button:hover {
 #disk,
 #temperature,
 #network,
+#battery,
 #pulseaudio,
 #custom-media,
 #power-profiles-daemon { /* separators */

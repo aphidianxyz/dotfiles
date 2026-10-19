@@ -21,14 +21,12 @@
         "cpu",
         "memory",
         "disk",
-        "clock",
         "tray"
     ],
     "niri/window": { // used only to show the icon, lol
         "format": "",
         "icon": true,
         "icon-size": 16
-    },
     "disk": {
         "paths": ["/", "/home"],
         "format": "{path}: {percentage_used}%",
@@ -48,7 +46,6 @@
     },
     "tray": {
         "icon-size": 16,
-        "spacing": 4
     },
     "clock": {
         "interval": 1,
@@ -73,6 +70,9 @@
         "balanced": "",
         "power-saver": ""
       }
+    },
+    "battery": {
+        "format": "🔋 {capacity}%"
     },
     "pulseaudio": {
         // "scroll-step": 1, // %, can be a float
