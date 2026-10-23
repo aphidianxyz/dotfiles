@@ -81,6 +81,8 @@ window-rule {
     block-out-from "screen-capture"
 }
 
+spawn-at-startup "swayidle" "-w" "timeout" "120" "brightnessctl set 10%" "resume" "brightnessctl" "brightnessctl set 100%"
+
 // TODO: probably put app-specific keybinds into their own
 // sub-config file
 binds {

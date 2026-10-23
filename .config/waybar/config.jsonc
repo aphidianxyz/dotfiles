@@ -26,7 +26,7 @@
     "niri/window": { // used only to show the icon, lol
         "format": "",
         "icon": true,
-        "icon-size": 16
+        "icon-size": 16,
     "disk": {
         "paths": ["/", "/home"],
         "format": "{path}: {percentage_used}%",
