@@ -11,7 +11,7 @@ input {
 }
 
 output "DVI-D-1" {
-    mode "1920x1080@60.0"
+    mode "1920x1080@99.930"
     scale 1
     transform "normal"
     position x=0 y=-1080
@@ -68,6 +68,9 @@ overview {
         off
     }
 }
+
+// autostart programs
+spawn-sh-at-startup "sleep 2 && easyeffects --service-mode -w"
 
 hotkey-overlay {
     skip-at-startup

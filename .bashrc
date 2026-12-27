@@ -42,7 +42,7 @@ update_terminal_title() {
 PROMPT_COMMAND="update_terminal_title"
 
 # colorizing console output
-# colorizing man by hacking it's pagers, less & most
+# colorizing man by hacking its pagers, less & most
 export MANPAGER="less -R --use-color -Dd+r -Du+b"
 export MANROFFOPT="-P -c"
 # less
