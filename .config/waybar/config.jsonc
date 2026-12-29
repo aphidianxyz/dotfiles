@@ -89,7 +89,6 @@
     "custom/mpd": { // displays current mpd song but has the output marqueed
         "format": "  {}",
         "exec": "$HOME/.config/waybar/scripts/waybar_marquee.py 30 \"if pgrep -x mpd >/dev/null; then ncmpcpp --current-song | awk '{line=\\$0} END{if (NR==0 || tolower(line)==\\\"stopped\\\") print \\\"Idle\\\"; else print line}'; else echo 'MPD Off'; fi\"",
-    "exec-if": "pgrep -x mpd",
         "exec-if": "pgrep -x mpd",
         "escape": true
     },
