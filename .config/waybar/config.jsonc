@@ -15,18 +15,18 @@
     ],
     "modules-right": [
         "pulseaudio",
-        "mpd",
-        "custom/mpd",
         "power-profiles-daemon",
         "cpu",
         "memory",
         "disk",
+        "clock",
         "tray"
     ],
     "niri/window": { // used only to show the icon, lol
         "format": "",
         "icon": true,
-        "icon-size": 16,
+        "icon-size": 16
+    },
     "disk": {
         "paths": ["/", "/home"],
         "format": "{path}: {percentage_used}%",
@@ -45,7 +45,7 @@
         "tooltip-format-disconnected": "MPD (disconnected)"
     },
     "tray": {
-        "icon-size": 16,
+        "icon-size": 16
     },
     "clock": {
         "interval": 1,
@@ -55,10 +55,10 @@
     },
     "cpu": {
         "format": "  {usage}%",
-        "tooltip": true,
+        "tooltip": true
     },
     "memory": {
-        "format": "  {used}GiB",
+        "format": "  {used}GiB"
     },
     "power-profiles-daemon": {
       "format": "{icon}",
