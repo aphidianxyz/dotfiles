@@ -14,14 +14,13 @@
         "niri/workspaces"
     ],
     "modules-right": [
+        "pulseaudio",
         "mpd",
         "custom/mpd",
-        "pulseaudio",
         "power-profiles-daemon",
         "cpu",
         "memory",
         "disk",
-        "disk#2",
         "clock",
         "tray"
     ],
@@ -31,14 +30,15 @@
         "icon-size": 16
     },
     "disk": {
-        "format": "{path}: {percentage_used}% 🖴"
-    },
-    "disk#2": {
-        "path": "/home",
-        "format": "{path}: {percentage_used}% 🖴"
+        "paths": ["/", "/home"],
+        "format": "{path}: {percentage_used}%",
+        "separator": ", ",
+        "header": "🖴 "
     },
     "mpd": {
-        "format": "{stateIcon}",
+        "format": " {stateIcon}",
+        "format-stopped": " ",
+        "format-disconnected": "",
         "state-icons": {
             "paused": "",
             "playing": ""
@@ -47,21 +47,21 @@
         "tooltip-format-disconnected": "MPD (disconnected)"
     },
     "tray": {
-        "icon-size": 20,
+        "icon-size": 16,
         "spacing": 4
     },
     "clock": {
         "interval": 1,
         "format": "{:%H:%M:%S}",
         "tooltip-format": "<big>{:%B %d %Y}</big>\n<tt><small>{calendar}</small></tt>",
-        "format-alt": "{:%b %d %Y, %H:%M:%S}"
+        "format-alt": "{:%b %d %Y : %H:%M:%S}"
     },
     "cpu": {
-        "format": "{usage}% ",
-        "tooltip": true
+        "format": "  {usage}%",
+        "tooltip": true,
     },
     "memory": {
-        "format": "{used}GiB "
+        "format": "  {used}GiB",
     },
     "power-profiles-daemon": {
       "format": "{icon}",
@@ -87,8 +87,9 @@
     },
     // custom modules
     "custom/mpd": { // displays current mpd song but has the output marqueed
-        "format": " {}",
-        "exec": "$HOME/.config/waybar/scripts/waybar_marquee.py 30 ncmpcpp --current-song",
+        "format": "  {}",
+        "exec": "$HOME/.config/waybar/scripts/waybar_marquee.py 30 \"if pgrep -x mpd >/dev/null; then ncmpcpp --current-song | awk '{line=\\$0} END{if (NR==0 || tolower(line)==\\\"stopped\\\") print \\\"Idle\\\"; else print line}'; else echo 'MPD Off'; fi\"",
+    "exec-if": "pgrep -x mpd",
         "exec-if": "pgrep -x mpd",
         "escape": true
     },
