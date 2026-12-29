@@ -8,13 +8,14 @@
     // Choose the order of the modules
     "modules-left": [
         "niri/window",
-        "custom/media"
+        "custom/window"
     ],
     "modules-center": [
         "niri/workspaces"
     ],
     "modules-right": [
         "mpd",
+        "custom/mpd",
         "pulseaudio",
         "power-profiles-daemon",
         "cpu",
@@ -24,9 +25,10 @@
         "clock",
         "tray"
     ],
-    "niri/window": {
+    "niri/window": { // used only to show the icon, lol
+        "format": "",
         "icon": true,
-        "icon-size": 20
+        "icon-size": 16
     },
     "disk": {
         "format": "{path}: {percentage_used}% 🖴"
@@ -36,24 +38,7 @@
         "format": "{path}: {percentage_used}% 🖴"
     },
     "mpd": {
-        "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",
-        "format-disconnected": "Disconnected ",
-        "format-stopped": "{consumeIcon}{randomIcon}{repeatIcon}{singleIcon}Stopped ",
-        "unknown-tag": "N/A",
-        "interval": 5,
-        "consume-icons": {
-            "on": " "
-        },
-        "random-icons": {
-            "off": "<span color=\"#f53c3c\"></span> ",
-            "on": " "
-        },
-        "repeat-icons": {
-            "on": " "
-        },
-        "single-icons": {
-            "on": "1 "
-        },
+        "format": "{stateIcon}",
         "state-icons": {
             "paused": "",
             "playing": ""
@@ -99,5 +84,17 @@
             "default": ["🔈", "🔉", "🔊"]
         },
         "on-click": "pavucontrol"
+    },
+    // custom modules
+    "custom/mpd": { // displays current mpd song but has the output marqueed
+        "format": " {}",
+        "exec": "$HOME/.config/waybar/scripts/waybar_marquee.py 30 ncmpcpp --current-song",
+        "exec-if": "pgrep -x mpd",
+        "escape": true
+    },
+    "custom/window": { // displays current window but has the output marqueed
+        "format": "{}",
+        "exec": "$HOME/.config/waybar/scripts/waybar_marquee.py 80 \"niri msg -j focused-window | jq -r '.title // empty'\"",
+        "escape": true
     }
 }
