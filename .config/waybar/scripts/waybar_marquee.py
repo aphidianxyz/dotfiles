@@ -10,8 +10,8 @@ if len(sys.argv) < 3:
 
 WIDTH = int(sys.argv[1])
 CMD = " ".join(sys.argv[2:])
-SCROLL_DELAY = 0.3
-POLL_INTERVAL = 1.5
+SCROLL_DELAY = 0.5
+POLL_INTERVAL = 0.3 
 PADDING = "  •  "
 
 def get_output():
