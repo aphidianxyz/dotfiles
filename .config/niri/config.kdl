@@ -10,6 +10,11 @@ input {
     }
 }
 
+output "eDP-1" {
+    mode "1920x1080@60.031"
+    scale 1
+}
+
 layout {
     insert-hint {
         color "#F5EDD1"
