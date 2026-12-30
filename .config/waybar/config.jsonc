@@ -4,7 +4,7 @@
     // "position": "bottom", // Waybar position (top|bottom|left|right)
     "height": 16, // Waybar height (to be removed for auto height)
     // "width": 1280, // Waybar width
-    "spacing": 0, // Gaps between modules (4px)
+    "spacing": -6, // Gaps between modules (4px)
     // Choose the order of the modules
     "modules-left": [
         "niri/window",
@@ -20,6 +20,7 @@
         "memory",
         "disk",
         "clock",
+        "battery",
         "tray"
     ],
     "niri/window": { // used only to show the icon, lol
@@ -58,7 +59,7 @@
         "tooltip": true
     },
     "memory": {
-        "format": "  {used}GiB"
+        "format": "  {used:0.2f}GiB"
     },
     "power-profiles-daemon": {
       "format": "{icon}",
