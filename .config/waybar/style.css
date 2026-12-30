@@ -39,7 +39,7 @@ button:hover {
 }
 
 /* you can set a style on hover for any module like this */
-#pulseaudio:hover {
+#pulseaudio:hover, #clock:hover {
     background-color: #a37800;
 }
 
