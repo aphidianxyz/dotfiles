@@ -39,7 +39,7 @@ button:hover {
 }
 
 /* you can set a style on hover for any module like this */
-#pulseaudio:hover {
+#pulseaudio:hover, #clock:hover, #power-profiles-daemon:hover {
     background-color: #a37800;
 }
 
@@ -75,6 +75,7 @@ button:hover {
 #network,
 #pulseaudio,
 #custom-media,
+
 #power-profiles-daemon { /* separators */
     padding-right: 16px;
     padding-left: 14px;

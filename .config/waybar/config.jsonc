@@ -1,100 +1,191 @@
 // -*- mode: jsonc -*-
-{
-    // "layer": "top", // Waybar at top layer
-    // "position": "bottom", // Waybar position (top|bottom|left|right)
-    "height": 16, // Waybar height (to be removed for auto height)
-    // "width": 1280, // Waybar width
-    "spacing": 0, // Gaps between modules (4px)
-    // Choose the order of the modules
-    "modules-left": [
-        "niri/window",
-        "custom/window"
-    ],
-    "modules-center": [
-        "niri/workspaces"
-    ],
-    "modules-right": [
-        "pulseaudio",
-        "mpd",
-        "custom/mpd",
-        "power-profiles-daemon",
-        "cpu",
-        "memory",
-        "disk",
-        "clock",
-        "tray"
-    ],
-    "niri/window": { // used only to show the icon, lol
-        "format": "",
-        "icon": true,
-        "icon-size": 16
-    },
-    "disk": {
-        "paths": ["/", "/home"],
-        "format": "{path}: {percentage_used}%",
-        "separator": ", ",
-        "header": "🖴 "
-    },
-    "mpd": {
-        "format": " {stateIcon}",
-        "format-stopped": " ",
-        "format-disconnected": "",
-        "state-icons": {
-            "paused": "",
-            "playing": ""
+[
+    { // bottom monitor
+        "output": ["HDMI-A-1"],
+        // "layer": "top", // Waybar at top layer
+        "position": "bottom", // Waybar position (top|bottom|left|right)
+        // "width": 1280, // Waybar width
+        "spacing": 0, // Gaps between modules (4px)
+        // Choose the order of the modules
+        "modules-left": [
+            "niri/window",
+            "custom/window"
+        ],
+        "modules-center": [
+            "niri/workspaces"
+        ],
+        "modules-right": [
+            "pulseaudio",
+            "mpd",
+            "custom/mpd",
+            "power-profiles-daemon",
+            "cpu",
+            "memory",
+            "disk",
+            "clock",
+            "tray"
+        ],
+        "niri/window": { // used only to show the icon, lol
+            "format": "",
+            "icon": true,
+            "icon-size": 16
         },
-        "tooltip-format": "MPD (connected)",
-        "tooltip-format-disconnected": "MPD (disconnected)"
-    },
-    "tray": {
-        "icon-size": 16,
-        "spacing": 4
-    },
-    "clock": {
-        "interval": 1,
-        "format": "{:%H:%M:%S}",
-        "tooltip-format": "<big>{:%B %d %Y}</big>\n<tt><small>{calendar}</small></tt>",
-        "format-alt": "{:%b %d %Y : %H:%M:%S}"
-    },
-    "cpu": {
-        "format": "  {usage}%",
-        "tooltip": true,
-    },
-    "memory": {
-        "format": "  {used}GiB",
-    },
-    "power-profiles-daemon": {
-      "format": "{icon}",
-      "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
-      "tooltip": true,
-      "format-icons": {
-        "default": "",
-        "performance": "",
-        "balanced": "",
-        "power-saver": ""
-      }
-    },
-    "pulseaudio": {
-        // "scroll-step": 1, // %, can be a float
-        "format": "{volume}% {icon} {format_source}",
-        "format-muted": "🔇 {format_source}",
-        "format-source": "{volume}% ",
-        "format-source-muted": "",
-        "format-icons": {
-            "default": ["🔈", "🔉", "🔊"]
+        "disk": {
+            "paths": ["/", "/home"],
+            "format": "{path}: {percentage_used}%",
+            "separator": ", ",
+            "header": "🖴 "
         },
-        "on-click": "pavucontrol"
+        "mpd": {
+            "format": " {stateIcon}",
+            "format-stopped": " ",
+            "format-disconnected": "",
+            "state-icons": {
+                "paused": "",
+                "playing": ""
+            },
+            "tooltip-format": "MPD (connected)",
+            "tooltip-format-disconnected": "MPD (disconnected)"
+        },
+        "tray": {
+            "icon-size": 16,
+            "spacing": 4
+        },
+        "clock": {
+            "interval": 1,
+            "format": "{:%H:%M:%S}",
+            "tooltip-format": "<big>{:%B %d %Y}</big>\n<tt><small>{calendar}</small></tt>",
+            "format-alt": "{:%b %d %Y : %H:%M:%S}"
+        },
+        "cpu": {
+            "format": "  {usage}%",
+            "tooltip": true
+        },
+        "memory": {
+            "format": "  {used:0.2f}GiB"
+        },
+        "power-profiles-daemon": {
+            "format": "{icon}",
+            "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+            "tooltip": true,
+            "format-icons": {
+                "default": "",
+                "performance": "",
+                "balanced": "",
+                "power-saver": ""
+            }
+        },
+        "pulseaudio": {
+            // "scroll-step": 1, // %, can be a float
+            "format": "{volume}% {icon} {format_source}",
+            "format-muted": "🔇 {format_source}",
+            "format-source": "{volume}% ",
+            "format-source-muted": "",
+            "format-icons": {
+                "default": ["🔈", "🔉", "🔊"]
+            },
+            "on-click": "pavucontrol"
+        },
+        // custom modules
+        "custom/mpd": { // displays current mpd song but has the output marqueed
+            "format": "♪ {}",
+            "exec": "$HOME/.config/waybar/scripts/waybar_marquee.py 30 \"if pgrep -x mpd >/dev/null; then ncmpcpp --current-song | awk '{line=\\$0} END{if (NR==0 || tolower(line)==\\\"stopped\\\") print \\\"Idle\\\"; else print line}'; else echo 'MPD Off'; fi\"",
+            "exec-if": "pgrep -x mpd",
+            "escape": true
+        },
+        "custom/window": { // displays current window but has the output marqueed
+            "format": "{}",
+            "exec": "$HOME/.config/waybar/scripts/waybar_marquee.py 140 \"niri msg -j focused-window | jq -r '.title // empty'\"",
+            "escape": true
+        }
     },
-    // custom modules
-    "custom/mpd": { // displays current mpd song but has the output marqueed
-        "format": "  {}",
-        "exec": "$HOME/.config/waybar/scripts/waybar_marquee.py 30 \"if pgrep -x mpd >/dev/null; then ncmpcpp --current-song | awk '{line=\\$0} END{if (NR==0 || tolower(line)==\\\"stopped\\\") print \\\"Idle\\\"; else print line}'; else echo 'MPD Off'; fi\"",
-        "exec-if": "pgrep -x mpd",
-        "escape": true
-    },
-    "custom/window": { // displays current window but has the output marqueed
-        "format": "{}",
-        "exec": "$HOME/.config/waybar/scripts/waybar_marquee.py 80 \"niri msg -j focused-window | jq -r '.title // empty'\"",
-        "escape": true
+    { // top monitor
+        "output": ["DVI-D-1"],
+        // "layer": "top", // Waybar at top layer
+        "position": "top", // Waybar position (top|bottom|left|right)
+        // "width": 1280, // Waybar width
+        "spacing": -4, // Gaps between modules (4px)
+        // Choose the order of the modules
+        "modules-left": [
+            "niri/window",
+            "custom/window"
+        ],
+        "modules-center": [
+            "niri/workspaces"
+        ],
+        "modules-right": [
+            "pulseaudio",
+            "mpd",
+            "custom/mpd",
+            "clock",
+            "tray"
+        ],
+        "niri/window": { // used only to show the icon, lol
+            "format": "",
+            "icon": true,
+            "icon-size": 16
+        },
+        "mpd": {
+            "format": " {stateIcon}",
+            "format-stopped": " ",
+            "format-disconnected": "",
+            "state-icons": {
+                "paused": "",
+                "playing": ""
+            },
+            "tooltip-format": "MPD (connected)",
+            "tooltip-format-disconnected": "MPD (disconnected)"
+        },
+        "tray": {
+            "icon-size": 16,
+            "spacing": 4
+        },
+        "clock": {
+            "interval": 1,
+            "format": "{:%H:%M:%S}",
+            "tooltip-format": "<big>{:%B %d %Y}</big>\n<tt><small>{calendar}</small></tt>",
+            "format-alt": "{:%b %d %Y : %H:%M:%S}"
+        },
+        "cpu": {
+            "format": "  {usage}%",
+            "tooltip": true
+        },
+        "memory": {
+            "format": "  {used:0.2f}GiB"
+        },
+        "power-profiles-daemon": {
+            "format": "{icon}",
+            "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+            "tooltip": true,
+            "format-icons": {
+                "default": "",
+                "performance": "",
+                "balanced": "",
+                "power-saver": ""
+            }
+        },
+        "pulseaudio": {
+            // "scroll-step": 1, // %, can be a float
+            "format": "{volume}% {icon} {format_source}",
+            "format-muted": "🔇 {format_source}",
+            "format-source": "{volume}% ",
+            "format-source-muted": "",
+            "format-icons": {
+                "default": ["🔈", "🔉", "🔊"]
+            },
+            "on-click": "pavucontrol"
+        },
+        // custom modules
+        "custom/mpd": { // displays current mpd song but has the output marqueed
+            "format": "♪ {}",
+            "exec": "$HOME/.config/waybar/scripts/waybar_marquee.py 30 \"if pgrep -x mpd >/dev/null; then ncmpcpp --current-song | awk '{line=\\$0} END{if (NR==0 || tolower(line)==\\\"stopped\\\") print \\\"Idle\\\"; else print line}'; else echo 'MPD Off'; fi\"",
+            "exec-if": "pgrep -x mpd",
+            "escape": true
+        },
+        "custom/window": { // displays current window but has the output marqueed
+            "format": "{}",
+            "exec": "$HOME/.config/waybar/scripts/waybar_marquee.py 100 \"niri msg -j focused-window | jq -r '.title // empty'\"",
+            "escape": true
+        }
     }
-}
+]

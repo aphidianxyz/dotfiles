@@ -2,6 +2,12 @@ debug {
     honor-xdg-activation-with-invalid-serial
 }
 
+gestures {
+    hot-corners {
+        bottom-left
+    }
+}
+
 input {
     keyboard {
         xkb {
